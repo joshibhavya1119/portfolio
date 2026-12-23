@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavya Joshi — SDE, AI/ML &amp; Data Engineering</title>
+<meta name="description" content="Bhavya Joshi, 3rd-year B.Tech CSE at IIIT Kota. Backend systems, hybrid RAG, data pipelines and applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e11d48;
+    --red-dark: #be123c;
+    --line: rgba(255,255,255,.13);
+    --muted: #a1a1aa;
+    --nav-h: 6rem;
+    --gutter: clamp(1.25rem, 3.5vw, 5rem);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: clamp(14.5px, calc(.45vw + 7.6px), 18px); scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #000; color: #fff; line-height: 1.6; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+  .wrap { width: 100%; max-width: 2200px; margin: 0 auto; padding: 0 var(--gutter); }
+  .display { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: .005em; line-height: .92; }
+  .red { color: var(--red); }
+  .eyebrow { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: #71717a; margin-bottom: .6rem; }
+  h2 { font-size: clamp(3.5rem, 6vw, 6rem); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1.05rem 2.5rem; font-size: .875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; border: 1px solid transparent; color: #fff; transition: background .2s, border-color .2s, transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-red { background: var(--red); }
+  .btn-red:hover { background: var(--red-dark); }
+  .btn-line { border-color: rgba(255,255,255,.38); background: transparent; }
+  .btn-line:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(0,0,0,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .9rem; }
+  .mark { width: 3rem; height: 3rem; background: var(--red); display: grid; place-items: center; font-size: 1.75rem; }
+  .brand-name { font-size: 1.85rem; letter-spacing: .03em; white-space: nowrap; }
+  .links { display: flex; gap: clamp(1.5rem, 3vw, 3.25rem); height: 100%; }
+  .links a { position: relative; display: flex; align-items: center; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #d4d4d8; transition: color .2s; }
+  .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1.5rem; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .links a:hover, .links a.active { color: #fff; }
+  .links a:hover::after, .links a.active::after { transform: scaleX(1); }
+  .nav .btn { padding: .8rem 1.6rem; }
+
+  section { scroll-margin-top: var(--nav-h); }
+
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-top: var(--nav-h); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 3rem; align-items: center; padding-top: 2rem; padding-bottom: 2rem; }
+  .hero h1 { font-size: clamp(3rem, min(7.6vw, 15vh), 11.5rem); line-height: .88; margin-bottom: 1.5rem; }
+  .hero h1 span { display: block; }
+  .meta { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .22em; margin-bottom: 1.4rem; }
+  .lede { font-size: clamp(1.125rem, 1.45vw, 1.6rem); color: #d4d4d8; max-width: 36em; margin-bottom: 2.4rem; }
+
+  .portrait-col { justify-self: end; display: flex; flex-direction: column; align-items: center; width: min(100%, 35vw, calc(100vh - var(--nav-h) - 11rem), 42rem); min-width: 0; }
+  .portrait-float { width: 100%; animation: float 7s ease-in-out infinite; }
+  .portrait-tilt { width: 100%; transition: transform .25s ease-out; will-change: transform; }
+  .ring { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--red); box-shadow: 0 0 36px rgba(225,29,72,.5); overflow: hidden; background: #1c1b20; isolation: isolate; }
+  .ring img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.52); }
+  .caption { margin-top: 1.25rem; background: #111114; border: 1px solid rgba(255,255,255,.15); border-radius: .5rem; padding: .7rem 1.6rem; text-align: center; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .caption b { color: var(--red); }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .band { border-top: 1px solid var(--line); padding: 7rem 0; }
+  .about { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(3rem, 6vw, 8rem); align-items: center; }
+  .about h2 { margin-bottom: 1.75rem; }
+  .about p.copy { font-size: 1.125rem; color: var(--muted); margin-bottom: 1.1rem; max-width: 42em; }
+  .about p.copy:first-of-type { color: #d4d4d8; }
+  .about strong { color: #fff; }
+  .roles { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 1.6rem 0 2rem; }
+  .roles li { border: 1px solid var(--red); padding: .45rem 1rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .stack-title { font-size: clamp(2.5rem, 3.5vw, 3.5rem); margin-bottom: 1.5rem; }
+  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .tile { border: 1px solid rgba(255,255,255,.15); background: #09090b; padding: 2rem 1.75rem; transition: border-color .2s, transform .25s var(--ease); }
+  .tile:hover { border-color: var(--red); transform: translateY(-4px); }
+  .tile .display { font-size: 2rem; margin-bottom: .5rem; }
+  .tile p { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 3rem; }
+  .head > p { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; }
+  .card { position: relative; height: clamp(28rem, 36vw, 36rem); border: 1px solid rgba(255,255,255,.15); overflow: hidden; background: #09090b; display: flex; flex-direction: column; justify-content: flex-end; transition: border-color .3s; }
+  .card:hover, .card:focus-within { border-color: var(--red); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; transition: transform .55s var(--ease); }
+  .card:hover img { transform: scale(1.06); }
+  .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000 8%, rgba(0,0,0,.6) 48%, transparent); }
+  .card-body { position: relative; z-index: 1; padding: 1.75rem; }
+  .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--red); margin-bottom: .4rem; }
+  .card h3 { font-size: 2.5rem; margin-bottom: .5rem; }
+  .sub { font-size: .82rem; color: #d4d4d8; margin-bottom: 1.3rem; }
+  .card button { width: 100%; background: rgba(0,0,0,.8); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: .85rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+  .card button::after { content: ""; position: absolute; inset: 0; }
+  .card:hover button { background: var(--red); border-color: var(--red); }
+
+  .light { background: #fff; color: #000; border-top: 1px solid #e4e4e7; }
+  .collab { padding: 5rem 0; }
+  .collab .wrap { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+  .collab h2 { font-size: clamp(2.8rem, 4.5vw, 4.5rem); line-height: 1; margin-bottom: .9rem; }
+  .collab p.copy { color: #52525b; font-size: 1.125rem; max-width: 46em; }
+  .collab .btn { flex-shrink: 0; }
+  .contact { padding: 6rem 0; }
+  .contact .intro { color: #52525b; margin: .75rem 0 2.5rem; }
+  .contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+  .channel { border: 2px solid #e4e4e7; padding: 1.6rem; min-width: 0; transition: border-color .2s, background .2s, transform .2s; }
+  .channel:hover { border-color: #000; transform: translateY(-3px); }
+  .channel small { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; color: #71717a; margin-bottom: .6rem; }
+  .channel .display { font-size: 2rem; }
+  .channel:hover .display { color: var(--red); }
+  .channel span.info { display: block; font-size: .78rem; color: #71717a; margin-top: .3rem; overflow-wrap: anywhere; }
+  .channel.primary { background: #000; border-color: #000; color: #fff; }
+  .channel.primary:hover { background: var(--red); border-color: var(--red); }
+  .channel.primary:hover .display { color: #fff; }
+  .channel.primary:hover small, .channel.primary:hover span.info { color: #fff; }
+  form { background: #fafafa; border: 1px solid #e4e4e7; padding: clamp(1.5rem, 3vw, 2.75rem); }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  form label { display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #71717a; margin-bottom: 1.25rem; }
+  form input, form textarea { display: block; width: 100%; margin-top: .5rem; background: #fff; border: 1px solid #d4d4d8; padding: .85rem 1rem; font-size: .9rem; color: #000; letter-spacing: normal; text-transform: none; font-weight: 400; }
+  form input:focus, form textarea:focus { border-color: #000; }
+  form textarea { resize: vertical; }
+  .form-note { display: inline-block; margin: .75rem 0 0 1rem; font-size: .8rem; color: #71717a; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0; text-align: center; font-size: .75rem; color: #71717a; text-transform: uppercase; letter-spacing: .15em; }
+
+  dialog { margin: auto; width: min(34rem, calc(100% - 2rem)); max-height: 90vh; background: #09090b; color: #fff; border: 1px solid rgba(255,255,255,.2); border-top: 4px solid var(--red); }
+  dialog::backdrop { background: rgba(0,0,0,.85); backdrop-filter: blur(4px); }
+  .modal-body { position: relative; padding: 2.25rem; }
+  .close { position: absolute; top: 1rem; right: 1.1rem; background: none; border: 0; color: var(--muted); font-size: 1.1rem; }
+  .modal-body h3 { font-size: 2.6rem; margin-bottom: .9rem; }
+  .modal-body p.desc { color: #d4d4d8; font-size: .92rem; margin-bottom: 1.2rem; }
+  .modal-body ul { color: #d4d4d8; font-size: .9rem; padding-left: 1.1rem; margin-bottom: 1.75rem; }
+  .modal-body .btn { padding: .8rem 1.5rem; font-size: .75rem; }
+
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .reveal.visible { opacity: 1; transform: none; }
+
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .hero .wrap { padding-top: 1rem; padding-bottom: 1rem; }
+    .hero h1 { font-size: min(7.6vw, 14.5vh); margin-bottom: 1rem; }
+    .meta { margin-bottom: .8rem; }
+    .lede { font-size: 1.05rem; margin-bottom: 1.4rem; }
+  }
+  @media (max-width: 1100px) {
+    .links { gap: 1.4rem; }
+    .links a { font-size: .85rem; letter-spacing: .06em; }
+    .brand-name { font-size: 1.55rem; }
+  }
+  @media (max-width: 900px) { .nav .gh { display: none; } }
+  @media (max-width: 767px) {
+    :root { --nav-h: 7rem; }
+    .nav .wrap { flex-direction: column; justify-content: center; align-items: stretch; gap: .5rem; }
+    .links { height: auto; justify-content: space-between; gap: .5rem; }
+    .links a { font-size: .75rem; padding: .4rem 0; }
+    .links a::after { bottom: 0; height: 2px; }
+    .mark { width: 2.5rem; height: 2.5rem; font-size: 1.4rem; }
+    .hero .wrap, .about, .grid { grid-template-columns: minmax(0,1fr); }
+    .hero h1 { font-size: clamp(3rem, 14vw, 6rem); }
+    .portrait-col { justify-self: center; width: min(100%, 24rem); }
+    .card { height: 28rem; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .collab .wrap { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .stack, .fields, .contact-grid { grid-template-columns: minmax(0,1fr); }
+    .band { padding: 5rem 0; }
+    .meta { font-size: .85rem; letter-spacing: .16em; }
+    .form-note { display: block; margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .portrait-float { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+  @media (min-width: 768px) {
+   .hero .wrap { padding-left: 9vw; padding-right: 8vw; }
+  }
+</style>
+</head>
+<body>
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <span class="mark display">BJ</span>
+      <span class="brand-name display">Bhavya Joshi</span>
+    </a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-red gh" href="https://github.com/joshibhavya1119" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="display"><span>Hello, I’m</span><span class="red">Bhavya Joshi.</span></h1>
+        <p class="meta">3rd Year B.Tech CSE · IIIT Kota</p>
+        <p class="lede">I’m a Computer Science undergrad who loves building real, working software — from hybrid RAG pipelines and AI automation agents to clean, scalable backend systems.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="#projects">View My Projects</a>
+          <a class="btn btn-line" href="#contact">Let’s Connect</a>
+        </div>
+      </div>
+
+      <div class="portrait-col" id="portrait">
+        <div class="portrait-float">
+          <div class="portrait-tilt" id="tilt">
+            <div class="ring"><img src="me.jpeg" alt="Bhavya Joshi"></div>
+          </div>
+        </div>
+        <p class="caption"><b>Bhavya Joshi</b> · 3rd Year B.Tech CSE · IIIT Kota</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="band">
+    <div class="wrap about">
+      <div class="reveal">
+        <p class="eyebrow">Get to know me</p>
+        <h2 class="display">About <span class="red">Me.</span></h2>
+        <p class="copy">I’m <strong>Bhavya Joshi</strong>, a 3rd-year B.Tech Computer Science and Engineering student at <strong>IIIT Kota</strong>, graduating in <strong>2028</strong>. I build backend systems, data and retrieval pipelines, and applied AI that solves real problems.</p>
+        <p class="copy">My toolkit is Python, FastAPI, SQL/PostgreSQL, React and LLM frameworks, including hybrid RAG that combines keyword and vector search. Outside code, I’m active in <strong>Club Incognito</strong> (promotions &amp; events) and the <strong>GeeksforGeeks Campus Body</strong> at IIIT Kota, helping organize hackathons and campus events like HACK-O-VATION 2026.</p>
+        <ul class="roles" aria-label="Open to roles in">
+          <li>SDE</li><li>AI / ML</li><li>Data Engineering</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-red" href="fin_res.pdf" target="_blank" rel="noopener noreferrer">View Resume ↓</a>
+          <a class="btn btn-line" href="https://github.com/joshibhavya1119" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow">What I work with</p>
+        <h3 class="display stack-title">Core Stack</h3>
+        <div class="stack">
+          <div class="tile"><div class="display">Python &amp; FastAPI</div><p>Backend &amp; REST APIs</p></div>
+          <div class="tile"><div class="display">Hybrid RAG &amp; AI</div><p>BM25 · Vector · RRF</p></div>
+          <div class="tile"><div class="display">SQL &amp; Pipelines</div><p>PostgreSQL · Supabase · SQLAlchemy</p></div>
+          <div class="tile"><div class="display">React &amp; n8n</div><p>Frontend &amp; Automation</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="band">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Selected Work</p>
+          <h2 class="display">My <span class="red">Projects.</span></h2>
+        </div>
+        <p>Click any card to view details</p>
+      </div>
+      <div class="grid reveal" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="light collab">
+    <div class="wrap reveal">
+      <div>
+        <p class="eyebrow red">Always Learning</p>
+        <h2 class="display">Keen to collaborate, <span class="red">learn &amp; grow.</span></h2>
+        <p class="copy">I’m actively looking for SDE, AI/ML and Data Engineering internships, open-source projects, and smart teams to build with. If you’re working on something interesting, I’d genuinely love to connect and contribute.</p>
+      </div>
+      <a class="btn btn-red" href="#contact">Let’s Connect →</a>
+    </div>
+  </section>
+
+  <section id="contact" class="light contact">
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="display">Contact <span class="red">Me.</span></h2>
+        <p class="intro">Reach out directly, or open my résumé, GitHub and LinkedIn below.</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <a class="channel primary" href="fin_res.pdf" target="_blank" rel="noopener noreferrer"><small>PDF Document</small><div class="display">Resume ↗</div><span class="info">View / Download CV</span></a>
+        <a class="channel" href="https://github.com/joshibhavya1119" target="_blank" rel="noopener noreferrer"><small>Code &amp; Repos</small><div class="display">GitHub ↗</div><span class="info">github.com/joshibhavya1119</span></a>
+        <a class="channel" href="https://www.linkedin.com/in/bhavyajoshi0386/" target="_blank" rel="noopener noreferrer"><small>Connect</small><div class="display">LinkedIn ↗</div><span class="info">Bhavya Joshi · IIIT Kota</span></a>
+        <a class="channel" href="mailto:joshibhavya340@gmail.com"><small>Direct Mail</small><div class="display">Email ↗</div><span class="info">joshibhavya340@gmail.com</span></a>
+      </div>
+
+      <form class="reveal" id="contact-form">
+        <div class="fields">
+          <label>Full Name <input name="name" type="text" required placeholder="Your name"></label>
+          <label>Email Address <input name="email" type="email" required placeholder="you@company.com"></label>
+        </div>
+        <label>Message <textarea name="message" rows="4" required placeholder="Tell me about the internship, project, or collaboration..."></textarea></label>
+        <button class="btn btn-red" type="submit">Send via Email →</button>
+        <span class="form-note" role="status" id="form-note">Opens your email app with the message filled in.</span>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Bhavya Joshi · IIIT Kota</div></footer>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <div class="modal-body">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <p class="tag" id="m-tag"></p>
+    <h3 class="display" id="m-title"></h3>
+    <p class="desc" id="m-desc"></p>
+    <ul id="m-list"></ul>
+    <div class="actions">
+      <a class="btn btn-red" id="m-live" href="#" target="_blank" rel="noopener noreferrer" hidden>Live Demo ↗</a>
+      <a class="btn btn-line" id="m-repo" href="#" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      <button class="btn btn-line" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const projects = [
+    {
+      title: 'ResearchPilot AI',
+      tag: 'Hybrid RAG Engine',
+      subtitle: 'FastAPI · BM25 + Vector · RRF',
+      img: 'project1.jpeg',
+      fallback: 'project1.jpeg',
+      desc: 'Production-ready RAG backend for querying dense technical PDFs with grounded answers, inline page citations, and a 512MB-safe Render deployment.',
+      highlights: [
+        'Streaming PDF ingestion with SHA-256 deduplication & batched DB writes',
+        'Hybrid BM25 + vector retrieval fused via Reciprocal Rank Fusion',
+        'FastAPI + SQLAlchemy + Supabase PostgreSQL (OOM-tuned for 512MB RAM)'
+      ],
+      live: 'https://researchpilot-ai-h2es.onrender.com',
+      repo: 'https://github.com/joshibhavya1119/ResearchPilot-AI'
+    },
+    {
+      title: 'Chakravyuh',
+      tag: 'SIH 2026 · PS 26189',
+      subtitle: 'Graph AI · NLP · Evidence Integrity',
+      img: 'project2.jpg',
+      fallback: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
+      desc: 'AI-powered criminal network analysis prototype built for Smart India Hackathon 2026 to uncover hidden links in case records.',
+      highlights: [
+        'NLP entity and relationship extraction into interactive graphs',
+        'Tamper-evident hash-chained evidence logs for forensic integrity',
+        'Designed for fast investigator pattern discovery'
+      ],
+      live: 'https://chakravyuh-p94y.onrender.com/',
+      repo: 'https://github.com/joshibhavya1119/TraceOps99'
+    },
+    {
+      title: 'Autonomous AI Newsroom',
+      tag: 'Multi-Agent Pipeline',
+      subtitle: 'n8n · Supabase · OpenRouter',
+      img: 'project3.jpg',
+      fallback: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+      desc: 'Automated multi-agent newsroom and newsletter pipeline that researches, verifies, summarizes, and dispatches digests.',
+      highlights: [
+        'Multi-agent orchestration built with n8n & OpenRouter LLMs',
+        'Real-time web search grounding powered by Tavily API',
+        'Automated storage and scheduling via Supabase'
+      ],
+      repo: 'https://github.com/joshibhavya1119/autonomous-ai-newsroom'
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const modal = $('modal');
+
+  projects.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="" loading="lazy">
+      <div class="card-body">
+        <p class="tag">${p.tag}</p>
+        <h3 class="display">${p.title}</h3>
+        <p class="sub">${p.subtitle}</p>
+        <button type="button" aria-label="View details: ${p.title}">View Details →</button>
+      </div>`;
+    const img = card.querySelector('img');
+    img.addEventListener('error', () => { if (p.fallback && img.src !== p.fallback) img.src = p.fallback; });
+    card.querySelector('button').addEventListener('click', () => {
+      $('m-tag').textContent = p.tag;
+      $('m-title').textContent = p.title;
+      $('m-desc').textContent = p.desc;
+      $('m-list').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      const liveBtn = $('m-live');
+      if (p.live) { liveBtn.href = p.live; liveBtn.hidden = false; } else { liveBtn.hidden = true; }
+      $('m-repo').href = p.repo;
+      $('m-repo').textContent = p.repoLabel || 'GitHub Repo ↗';
+      modal.showModal();
+    });
+    $('grid').appendChild(card);
+  });
+
+  modal.addEventListener('click', e => {
+    if (e.target === modal || e.target.closest('[data-close]')) modal.close();
+  });
+
+  const links = $('links');
+  const navLinks = [...links.querySelectorAll('a')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  function updateActive() {
+    const line = window.innerHeight * 0.4;
+    let current = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+    navLinks.forEach((a, i) => {
+      a.classList.toggle('active', i === current);
+      if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    const area = $('portrait'), tilt = $('tilt');
+    area.addEventListener('mousemove', e => {
+      const r = area.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.transform = `perspective(900px) rotateX(${(-y * 12).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) scale(1.02)`;
+    });
+    area.addEventListener('mouseleave', () => { tilt.style.transform = ''; });
+  }
+
+  $('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const subject = encodeURIComponent(`Portfolio enquiry from ${f.name.value}`);
+    const body = encodeURIComponent(`${f.message.value}\n\n${f.name.value}\n${f.email.value}`);
+    window.location.href = `mailto:joshibhavya340@gmail.com?subject=${subject}&body=${body}`;
+    $('form-note').textContent = 'Email draft requested. If nothing opened, write to joshibhavya340@gmail.com.';
+  });
+</script>
+</body>
+</html>
